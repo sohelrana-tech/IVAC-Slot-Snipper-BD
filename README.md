@@ -1,4 +1,4 @@
-# IVAC Slot Assistant BD
+# Slot Snipper
 
 A Chrome extension that helps you book IVAC visa appointments. It watches for open
 slots during the booking window, signs you in, uploads your webfiles, guides the
@@ -17,7 +17,7 @@ CAPTCHAs and never touches your money.
 
 ## Install
 
-1. Download `ivac-extension.zip` from this repository and unzip it.
+1. Download `Slot Snipper.zip` from this repository and unzip it.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder.
 4. Click the extension icon — it opens the IVAC sign-in page with the panel ready.
@@ -27,6 +27,29 @@ CAPTCHAs and never touches your money.
 Open the **Help** tab in the extension, paste your license key, and press
 **ACTIVATE**. Paid keys are locked to one device: send your **Device ID**
 (shown in the same Help tab) when you buy, so your key is made for your machine.
+
+## Set up OTP forwarding
+
+The extension can show your IVAC OTP code on screen as soon as the SMS arrives,
+so you don't have to pick up the phone mid-booking. The code is only *shown* to
+you — you still type it in and press submit yourself.
+
+1. On the phone that receives the IVAC SIM's SMS, install a free SMS forwarder
+   app that supports webhooks (e.g. **SMS Forwarder** by frzinapps), open it,
+   and give it **all the permissions it asks for** — SMS access above all,
+   because without it the app cannot read or forward your OTP.
+2. In the extension, open the **SETTINGS** tab, press **GENERATE OTP LINK**
+   to create your personal OTP link, then copy it.
+   Leave the OTP endpoint field exactly as it is (`https://ntfy.sh`).
+3. In the forwarder app, add a new **webhook / URL** forwarder and paste the
+   OTP link as the address.
+4. Set the message filter text to `IVACBD` (sender: any, regex off) — IVAC
+   messages start with that word, so only they are forwarded.
+5. Keep the forwarder switched on during the booking window.
+
+When IVAC sends the OTP, the code appears in the extension's **RUN** tab.
+Type it into the six OTP boxes and press **SUBMIT OTP** — the extension then
+passes it to IVAC and continues automatically.
 
 ## Updates
 
@@ -38,7 +61,7 @@ webfiles are kept.
 ## Support
 
 - Email: sohelrana.mce@gmail.com
-- WhatsApp: [Chat on WhatsApp](https://wa.me/+8801736655783)
+- WhatsApp: [Chat on WhatsApp](https://wa.me/8801736655783)
 
 Send your Device ID and Key ID (both shown in the Help tab) so support can find
 your license quickly.
